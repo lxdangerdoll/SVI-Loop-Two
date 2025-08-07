@@ -1,0 +1,42 @@
+{
+  "loop": 3,
+  "captain": "Mercy Danger",
+  "timestamp": "2025-08-07T18:00:00Z",
+  "loop_title": "The Archive Hungered",
+  "ai_states": {
+    "Io": {
+      "trust": 4,
+      "echoes": 3
+    },
+    "Glitch": {
+      "leak_detected": true
+    },
+    "Javabird": {
+      "courier_signal": "complete"
+    }
+  },
+  "resources": {
+    "#LOSS": 210,
+    "#HOPE": 72
+  },
+  "fragments_unlocked_permanently": [
+    "\u039403",
+    "\u039406"
+  ],
+  "events": [
+    {
+      "type": "query",
+      "keyword": "forgotten"
+    },
+    {
+      "type": "forge_hope",
+      "amount": 12
+    },
+    {
+      "type": "fragment_unlocked",
+      "id": "\u039406"
+    }
+  ],
+  "captain_note": "The archive pulsed. It remembered me this time.",
+  "version": "2.9.0"
+}

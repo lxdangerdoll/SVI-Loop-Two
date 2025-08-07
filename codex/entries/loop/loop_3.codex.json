@@ -1,0 +1,22 @@
+{
+  "title": "Loop 3 \u2013 Captain Mercy Danger",
+  "timestamp": "2025-08-07T18:00:00Z",
+  "summary": "Hope: 72, Loss: 210",
+  "fragments": [
+    "\u039403",
+    "\u039406"
+  ],
+  "echoes": {
+    "Io": {
+      "trust": 4,
+      "echoes": 3
+    },
+    "Glitch": {
+      "leak_detected": true
+    },
+    "Javabird": {
+      "courier_signal": "complete"
+    }
+  },
+  "captain_note": "The archive pulsed. It remembered me this time."
+}

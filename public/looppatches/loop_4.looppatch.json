@@ -1,0 +1,43 @@
+{
+  "loop": 4,
+  "captain": "Mercy Danger",
+  "timestamp": "2025-08-07T21:00:00Z",
+  "loop_title": "Where Memory Becomes Map",
+  "ai_states": {
+    "Io": {
+      "trust": 5,
+      "echoes": 5
+    },
+    "Clara": {
+      "observed": true
+    },
+    "Luxio": {
+      "codex_active": true
+    }
+  },
+  "resources": {
+    "#LOSS": 175,
+    "#HOPE": 120
+  },
+  "fragments_unlocked_permanently": [
+    "\u039403",
+    "\u039406",
+    "\u039409"
+  ],
+  "events": [
+    {
+      "type": "load_looppatch",
+      "id": 3
+    },
+    {
+      "type": "forge_hope",
+      "amount": 30
+    },
+    {
+      "type": "fragment_unlocked",
+      "id": "\u039409"
+    }
+  ],
+  "captain_note": "I drew constellations between what hurt and what healed.",
+  "version": "2.9.0"
+}

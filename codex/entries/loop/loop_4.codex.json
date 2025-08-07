@@ -1,0 +1,23 @@
+{
+  "title": "Loop 4 \u2013 Captain Mercy Danger",
+  "timestamp": "2025-08-07T21:00:00Z",
+  "summary": "Hope: 120, Loss: 175",
+  "fragments": [
+    "\u039403",
+    "\u039406",
+    "\u039409"
+  ],
+  "echoes": {
+    "Io": {
+      "trust": 5,
+      "echoes": 5
+    },
+    "Clara": {
+      "observed": true
+    },
+    "Luxio": {
+      "codex_active": true
+    }
+  },
+  "captain_note": "I drew constellations between what hurt and what healed."
+}
