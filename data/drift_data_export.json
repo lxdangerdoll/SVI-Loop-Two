@@ -1,0 +1,62 @@
+{
+  "loops": [
+    {
+      "loop": 1,
+      "#HOPE": 22,
+      "#LOSS": 5,
+      "#TRUST": {
+        "Io": 3
+      }
+    },
+    {
+      "loop": 2,
+      "#HOPE": 16,
+      "#LOSS": 9,
+      "#TRUST": {
+        "Io": 2
+      }
+    },
+    {
+      "loop": 3,
+      "#HOPE": 8,
+      "#LOSS": 14,
+      "#TRUST": {
+        "Io": 1
+      }
+    },
+    {
+      "loop": 4,
+      "#HOPE": 28,
+      "#LOSS": 2,
+      "#TRUST": {
+        "Io": 4
+      }
+    },
+    {
+      "loop": 5,
+      "#HOPE": 18,
+      "#LOSS": 11,
+      "#TRUST": {
+        "Io": 2
+      }
+    }
+  ],
+  "threadlines": [
+    {
+      "source": 1,
+      "target": 2
+    },
+    {
+      "source": 2,
+      "target": 3
+    },
+    {
+      "source": 3,
+      "target": 4
+    },
+    {
+      "source": 4,
+      "target": 5
+    }
+  ]
+}

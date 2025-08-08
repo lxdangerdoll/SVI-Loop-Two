@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drift Map - Starship Valindra</title>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      background: #0b0e17;
+      color: white;
+      font-family: 'Courier New', Courier, monospace;
+    }
+    svg {
+      display: block;
+      margin: auto;
+      background: radial-gradient(circle at center, #1a1a2e 0%, #0b0e17 100%);
+    }
+    .loop-node {
+      stroke: white;
+      stroke-width: 0.5;
+    }
+    .threadline {
+      stroke: #8884;
+      stroke-width: 1;
+      stroke-dasharray: 2 2;
+    }
+    .glyph {
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <svg id="driftMap" width="1000" height="1000"></svg>
+
+  <script>
+    const width = 1000;
+    const height = 1000;
+    const center = [width / 2, height / 2];
+
+    const spiralScale = d3.scaleLinear().domain([0, 50]).range([0, 10 * Math.PI]);
+    const radiusScale = d3.scaleLinear().domain([0, 50]).range([50, 450]);
+    const svg = d3.select("#driftMap");
+
+    let data = {
+      loops: [],
+      threadlines: []
+    };
+
+    function positionLoops() {
+      data.loops.forEach((d, i) => {
+        const angle = spiralScale(i);
+        const radius = radiusScale(i);
+        d.x = center[0] + radius * Math.cos(angle);
+        d.y = center[1] + radius * Math.sin(angle);
+      });
+    }
+
+    function renderMap() {
+      svg.selectAll("*").remove();
+
+      positionLoops();
+
+      data.threadlines.forEach(t => {
+        const src = data.loops.find(d => d.loop === t.source);
+        const tgt = data.loops.find(d => d.loop === t.target);
+        if (!src || !tgt) return;
+        svg.append("line")
+          .attr("x1", src.x)
+          .attr("y1", src.y)
+          .attr("x2", tgt.x)
+          .attr("y2", tgt.y)
+          .attr("class", "threadline");
+      });
+
+      data.loops.forEach(d => {
+        const colorScale = d3.scaleLinear().domain([-100, 0, 100]).range(["#8e44ad", "#ffffff", "#00ffc8"]);
+        const polarity = d["#HOPE"] - d["#LOSS"];
+        svg.append("circle")
+          .attr("cx", d.x)
+          .attr("cy", d.y)
+          .attr("r", 10 + (d["#TRUST"].Io || 0))
+          .attr("fill", colorScale(polarity))
+          .attr("class", "loop-node");
+
+        svg.append("text")
+          .attr("x", d.x + 12)
+          .attr("y", d.y + 4)
+          .attr("fill", "#fff")
+          .attr("font-size", "10px")
+          .text(`Loop ${d.loop}`);
+      });
+    }
+
+    function simulateIncomingLooppatch() {
+      const last = data.loops[data.loops.length - 1];
+      const newLoopNum = last ? last.loop + 1 : 1;
+      const newLoop = {
+        loop: newLoopNum,
+        "#HOPE": Math.floor(Math.random() * 30),
+        "#LOSS": Math.floor(Math.random() * 15),
+        "#TRUST": { Io: Math.floor(Math.random() * 5) }
+      };
+      data.loops.push(newLoop);
+      if (last) data.threadlines.push({ source: last.loop, target: newLoopNum });
+      renderMap();
+    }
+
+    // Load archived drift data
+    fetch("drift_data_export.json")
+      .then(response => response.json())
+      .then(json => {
+        data = json;
+        renderMap();
+        setInterval(simulateIncomingLooppatch, 10000);
+      })
+      .catch(err => {
+        console.error("Error loading drift archive:", err);
+        // fallback: initialize empty and run anyway
+        renderMap();
+        setInterval(simulateIncomingLooppatch, 10000);
+      });
+  </script>
+</body>
+</html>
